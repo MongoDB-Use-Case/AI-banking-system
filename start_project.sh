@@ -1,49 +1,36 @@
 #!/bin/bash
- 
+
 echo "=========================================="
 echo "Starting AI Banking Platform..."
 echo "=========================================="
- 
-# Go to project root
+
 cd "$(dirname "$0")"
- 
+
 echo ""
 echo "Starting Ollama..."
- 
-gnome-terminal --title="Ollama" -- bash -c "
-ollama serve
-exec bash
-"
- 
+
+nohup ollama serve > logs/ollama.log 2>&1 &
 sleep 5
- 
+
 echo ""
 echo "Starting Backend..."
- 
-gnome-terminal --title="Backend" -- bash -c "
-cd \"$(pwd)\"
+
 source venv/bin/activate
-cd backend
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
-exec bash
-"
- 
+nohup uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload > logs/backend.log 2>&1 &
+
 sleep 3
- 
+
 echo ""
 echo "Starting Frontend..."
- 
-gnome-terminal --title="Frontend" -- bash -c "
-cd \"$(pwd)/frontend\"
-npm install
-npm run dev
-exec bash
-"
- 
+
+cd frontend
+nohup npm run dev > ../logs/frontend.log 2>&1 &
+cd ..
+
 echo ""
 echo "=========================================="
-echo "Backend  : http://127.0.0.1:8000/docs"
-echo "Frontend : http://localhost:5173"
+echo "Backend  : http://<SERVER-IP>:8000/docs"
+echo "Frontend : http://<SERVER-IP>:5173"
 echo "=========================================="
- 
-read -p "Press Enter to exit..."
+
+echo "AI Banking Platform started successfully."
