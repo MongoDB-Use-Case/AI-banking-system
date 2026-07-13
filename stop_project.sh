@@ -1,14 +1,10 @@
 #!/bin/bash
- 
-echo "=========================================="
+
 echo "Stopping AI Banking Platform..."
-echo "=========================================="
- 
+
+pkill -f "ollama serve"
 pkill -f "uvicorn"
+pkill -f "vite"
 pkill -f "npm"
-pkill -f "ollama"
- 
-echo ""
+
 echo "All services stopped."
- 
-read -p "Press Enter to exit..."
